@@ -27,7 +27,7 @@ function App() {
     const data = await res.json();
     if (data.token) {
       localStorage.setItem("token", data.token);
-      setMessage(`Access granted, ${username}!`);
+      setMessage(`Welcome back, ${username}!`);
       setView("home");
     } else {
       alert(data.message);
@@ -40,7 +40,7 @@ function App() {
       headers: { Authorization: `Bearer ${token}` },
     });
     const data = await res.json();
-    alert(data.message || "Auth failed");
+    alert(data.message || "Authentication failed");
   }
 
   function logout() {
@@ -50,8 +50,8 @@ function App() {
 
   return (
     <div className="container">
-      <h1 className="logo"><span>VaultX</span></h1>
-      <h3 className="subtitle">Cyber Access Node</h3>
+      <h1 className="logo">Shadow<span>Vault</span></h1>
+      <h3 className="subtitle">Secure Access Zone</h3>
 
       {view === "signup" && (
         <>
@@ -91,7 +91,7 @@ function App() {
           />
           <button onClick={login}>Login</button>
           <p>
-            New user?{" "}
+            Don’t have an account?{" "}
             <a href="#" onClick={(e) => { e.preventDefault(); setView("signup"); }}>
               Sign Up
             </a>
@@ -102,7 +102,7 @@ function App() {
       {view === "home" && (
         <div className="home-card">
           <h3>{message}</h3>
-          <p>Welcome to your secure vault.</p>
+          <p>Your encrypted data vault is now open.</p>
           <div className="button-group">
             <button onClick={checkAuth}>Validate Token</button>
             <button className="logout" onClick={logout}>Logout</button>

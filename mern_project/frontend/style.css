@@ -1,135 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
-/* Cyberpunk Grid Background */
+/* ===== Global ===== */
 body {
   margin: 0;
   height: 100vh;
-  font-family: 'Orbitron', sans-serif;
-  background: radial-gradient(circle at center, #050505 0%, #000 100%);
-  color: #00ffc8;
+  font-family: 'Inter', sans-serif;
+  background-color: #0d0d0d;
+  color: #e0e0e0;
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
 }
 
-.grid-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: linear-gradient(rgba(0, 255, 200, 0.1) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(0, 255, 200, 0.1) 1px, transparent 1px);
-  background-size: 40px 40px;
-  z-index: 0;
-  animation: moveGrid 10s linear infinite;
-}
-
-@keyframes moveGrid {
-  from { background-position: 0 0, 0 0; }
-  to { background-position: 40px 40px, 40px 40px; }
-}
-
-/* Container Card */
+/* ===== Container ===== */
 .container {
-  position: relative;
-  z-index: 5;
-  width: 360px;
+  background: #1a1a1a;
+  border-radius: 14px;
   padding: 40px 45px;
-  border: 2px solid #00ffc8;
-  background: rgba(5, 5, 5, 0.85);
-  border-radius: 15px;
-  box-shadow: 0 0 30px #00ffc8;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+  width: 350px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* Logo */
+/* ===== Header ===== */
 .logo {
   font-size: 30px;
-  color: #00ffc8;
-  letter-spacing: 2px;
-  margin-bottom: 5px;
+  color: #e0e0e0;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
 }
 .logo span {
-  color: #ff7b00;
+  color: #2196f3;
 }
 
-/* Subtitle */
 .subtitle {
   font-size: 14px;
-  color: #ff7b00;
+  color: #888;
   margin-bottom: 25px;
 }
 
-/* Inputs */
+/* ===== Inputs ===== */
 input {
   width: 100%;
   padding: 12px;
   margin: 8px 0;
-  border: 1px solid #00ffc8;
+  border: 1px solid #333;
   border-radius: 8px;
-  background: #0a0a0a;
-  color: #00ffc8;
+  background: #121212;
+  color: #e0e0e0;
   font-size: 15px;
-  text-align: center;
   transition: 0.2s ease;
 }
 
 input:focus {
-  border-color: #ff7b00;
-  box-shadow: 0 0 10px #ff7b00;
+  border-color: #2196f3;
+  box-shadow: 0 0 8px #2196f3;
   outline: none;
 }
 
-/* Buttons */
+/* ===== Buttons ===== */
 button {
   width: 100%;
   padding: 12px;
   margin-top: 12px;
   border: none;
   border-radius: 8px;
-  background: linear-gradient(90deg, #ff7b00, #00ffc8);
-  color: #000;
-  font-weight: 700;
+  background: #2196f3;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
-  transition: 0.3s;
+  transition: 0.3s ease;
 }
 
 button:hover {
-  transform: scale(1.05);
-  box-shadow: 0 0 20px #00ffc8;
+  background: #42a5f5;
+  box-shadow: 0 0 10px #2196f3;
+  transform: translateY(-2px);
 }
 
 .logout {
-  background: linear-gradient(90deg, #ff004c, #ff7b00);
-  color: #fff;
+  background: #f44336;
 }
 
 .logout:hover {
-  box-shadow: 0 0 20px #ff004c;
+  background: #e53935;
+  box-shadow: 0 0 10px #f44336;
 }
 
-/* Text Links */
+/* ===== Links ===== */
 a {
-  color: #ff7b00;
+  color: #2196f3;
   text-decoration: none;
-  cursor: pointer;
+  font-weight: 600;
 }
 
 a:hover {
-  color: #00ffc8;
   text-decoration: underline;
 }
 
-/* Home Card */
+/* ===== Home Card ===== */
 .home-card {
-  margin-top: 15px;
+  margin-top: 18px;
+  background: #121212;
+  border: 1px solid #333;
+  border-radius: 10px;
   padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #00ffc8;
-  background: rgba(0, 255, 200, 0.05);
-  box-shadow: 0 0 15px rgba(0, 255, 200, 0.2);
+  box-shadow: 0 0 10px rgba(0,0,0,0.4);
 }
 
 .button-group {
@@ -137,4 +117,18 @@ a:hover {
   flex-direction: column;
   gap: 10px;
   margin-top: 10px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 420px) {
+  .container {
+    width: 90%;
+    padding: 30px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  input, button {
+    font-size: 14px;
+  }
 }
